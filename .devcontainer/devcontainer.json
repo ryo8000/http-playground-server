@@ -17,7 +17,7 @@
 
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": {
-    "install-deps": "yarn",
+    "install-deps": "corepack enable --install-directory \"$(npm prefix -g)/bin\" yarn && yarn install",
     "install-codex": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
   },
 

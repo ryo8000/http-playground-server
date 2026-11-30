@@ -167,9 +167,10 @@ Builds the image from source. To run the published image instead, see [Try It In
    cd http-playground-server
    ```
 
-2. Install dependencies using Yarn:
+2. Install dependencies using Yarn via [Corepack](https://github.com/nodejs/corepack) (on Node.js 25+, run `npm install -g corepack@0.36.0` first):
 
    ```bash
+   corepack enable
    yarn install
    ```
 

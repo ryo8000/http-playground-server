@@ -1,7 +1,7 @@
 {
   "name": "http-playground-server",
   "version": "0.0.1",
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "yarn@4.18.1+sha512.b2e1e7524f654f2749d32b4ebcb4622473cb5bcbc485df2007e12a154e50162a4d795526768bc5f5b8f81717bfd79deb2472813d86fb5ae2eb551fa9c872b08f",
   "type": "module",
   "main": "dist/server.js",
   "repository": "https://github.com/ryo8000/http-playground-server.git",
@@ -47,13 +47,20 @@
     "typescript-eslint": "8.73.0"
   },
   "resolutions": {
-    "newman/**/flatted": "3.4.2",
-    "newman/**/handlebars": "4.7.10",
-    "newman/**/jose": "4.15.9",
-    "newman/**/lodash": "4.18.1",
-    "newman/**/node-forge": "1.4.0",
-    "newman/**/qs": "6.16.0",
-    "newman/**/underscore": "1.13.8",
-    "newman/**/uuid": "11.1.1"
+    "httpntlm/underscore": "1.13.8",
+    "newman/lodash": "4.18.1",
+    "postman-collection-transformer/lodash": "4.18.1",
+    "postman-collection/lodash": "4.18.1",
+    "postman-collection/uuid": "11.1.1",
+    "postman-request/qs": "6.16.0",
+    "postman-request/uuid": "11.1.1",
+    "postman-runtime/handlebars": "4.7.10",
+    "postman-runtime/jose": "4.15.9",
+    "postman-runtime/lodash": "4.18.1",
+    "postman-runtime/node-forge": "1.4.0",
+    "postman-runtime/uuid": "11.1.1",
+    "postman-sandbox/lodash": "4.18.1",
+    "serialised-error/uuid": "11.1.1",
+    "uvm/flatted": "3.4.2"
   }
 }

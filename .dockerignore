@@ -47,8 +47,9 @@ jspm_packages/
 # Output of 'npm pack'
 *.tgz
 
-# Yarn Integrity file
-.yarn-integrity
+# Yarn
+.yarn
+.pnp.*
 
 # dotenv environment variables file
 .env

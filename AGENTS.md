@@ -2,7 +2,7 @@
 
 ## Project basics
 - Runtime: Node.js + Express 5 + TypeScript (ESM). Provides HTTP testing endpoints (status codes, delays, errors, echo, etc.).
-- Package manager: Yarn 1.
+- Package manager: Yarn 4 (via Corepack, `nodeLinker: node-modules`).
 - Keep changes minimal and consistent with existing coding patterns in `src/` and `tests/ut/`.
 
 ## Scoped rules
