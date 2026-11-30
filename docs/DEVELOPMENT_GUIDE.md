@@ -22,9 +22,10 @@ This guide covers development-specific details for contributing to the HTTP Play
 
 ## Setup
 
-To install dependencies using Yarn:
+To install dependencies using Yarn (provided by Corepack; on Node.js 25+, first run `npm install -g corepack@0.36.0`):
 
 ```bash
+corepack enable
 yarn install
 ```
 

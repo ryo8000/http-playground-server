@@ -24,7 +24,7 @@
       "Bash(git switch:*)",
       "Bash(yarn add:*)",
       "Bash(yarn remove:*)",
-      "Bash(yarn upgrade:*)"
+      "Bash(yarn up:*)"
     ],
     "allow": [
       "Skill(new-endpoint)",
@@ -49,7 +49,7 @@
       "Bash(npx jest:*)",
       "Bash(npx prettier:*)",
       "Bash(npx tsc:*)",
-      "Bash(yarn audit)",
+      "Bash(yarn npm audit:*)",
       "Bash(yarn build)",
       "Bash(yarn dev)",
       "Bash(yarn format:*)",
@@ -58,7 +58,6 @@
       "Bash(yarn jest:*)",
       "Bash(yarn lint:*)",
       "Bash(yarn lint:fix:*)",
-      "Bash(yarn outdated)",
       "Bash(yarn serve)",
       "Bash(yarn test:*)",
       "Bash(yarn test:coverage:*)",

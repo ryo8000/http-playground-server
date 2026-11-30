@@ -45,6 +45,7 @@ jobs:
             '^tests/'
             '^package\.json$'
             '^yarn\.lock$'
+            '^\.yarnrc\.yml$'
             '^tsconfig\.json$'
             '^tsconfig\.jest\.json$'
             '^eslint\.config\.js$'
@@ -80,10 +81,19 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+
+      # Node.js 25+ doesn't bundle Corepack, which setup-node's yarn cache needs.
+      - name: Enable Corepack
+        run: npm install -g corepack@0.36.0 && corepack enable
+
+      - name: Restore Yarn cache
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
           cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
 
       - name: Run verify
         run: yarn verify

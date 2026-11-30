@@ -4,7 +4,7 @@
 
   // waitFor defaults to updateContentCommand, which lets the attach hook run mid-install.
   "waitFor": "postCreateCommand",
-  "postCreateCommand": "yarn install --frozen-lockfile",
+  "postCreateCommand": "corepack enable --install-directory \"$(npm prefix -g)/bin\" yarn && yarn install --immutable",
 
   // The attach hook runs on every reconnect, hence the guard. `serve` rather than `dev`
   // because a nodemon watcher survives /crash and would pile up on every restart.
