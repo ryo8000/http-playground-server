@@ -1,4 +1,4 @@
-FROM node:26.13.1-slim AS build
+FROM node:26.14.0-slim AS build
 
 RUN npm install -g corepack@0.36.0 && corepack enable
 
@@ -12,7 +12,7 @@ RUN yarn install --immutable
 COPY . .
 RUN yarn build
 
-FROM node:26.13.1-slim AS production
+FROM node:26.14.0-slim AS production
 
 RUN npm install -g corepack@0.36.0 && corepack enable
 
