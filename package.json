@@ -34,7 +34,7 @@
     "@types/node": "26.6.11",
     "@types/supertest": "7.2.1",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "jest": "30.5.2",
     "newman": "6.2.3",
     "nodemon": "3.1.14",
