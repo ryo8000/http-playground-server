@@ -22,6 +22,7 @@ import { infiniteRouter } from './routes/infinite.js';
 import { keepAliveCutRouter } from './routes/keep-alive-cut.js';
 import { malformedJsonRouter } from './routes/malformed-json.js';
 import { mirrorRouter } from './routes/mirror.js';
+import { proxyRouter } from './routes/proxy.js';
 import { rateLimitRouter } from './routes/rate-limit.js';
 import { redirectRouter } from './routes/redirect.js';
 import { redirectLoopRouter } from './routes/redirect-loop.js';
@@ -42,6 +43,8 @@ const app = express();
 // Disable X-Powered-By header
 app.disable('x-powered-by');
 
+// Before CORS and the body parsers so upstream responses pass through and the raw body streams upstream.
+app.use('/proxy', loggerMiddleware, delayMiddleware, proxyRouter);
 app.use(express.text());
 app.use(express.json());
 app.use(

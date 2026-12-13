@@ -26,6 +26,8 @@ describe('Environment configuration', () => {
     delete process.env.MAX_DELAY;
     delete process.env.ENABLE_CRASH;
     delete process.env.ENABLE_SHUTDOWN;
+    delete process.env.PROXY_TARGET;
+    delete process.env.PROXY_TIMEOUT;
 
     expect(await loadEnv()).toEqual({
       enableCrash: false,
@@ -37,6 +39,8 @@ describe('Environment configuration', () => {
       nodeEnv: 'development',
       origin: '*',
       port: 8000,
+      proxyTarget: '',
+      proxyTimeout: 30000,
       requestTimeout: 30000,
     });
   });
@@ -52,6 +56,8 @@ describe('Environment configuration', () => {
     process.env.MAX_DELAY = '15000';
     process.env.ENABLE_CRASH = 'true';
     process.env.ENABLE_SHUTDOWN = 'true';
+    process.env.PROXY_TARGET = 'https://upstream.example.com/api';
+    process.env.PROXY_TIMEOUT = '5000';
 
     expect(await loadEnv()).toEqual({
       enableCrash: true,
@@ -63,6 +69,8 @@ describe('Environment configuration', () => {
       nodeEnv: 'production',
       origin: 'https://example.com',
       port: 9000,
+      proxyTarget: 'https://upstream.example.com/api',
+      proxyTimeout: 5000,
       requestTimeout: 40000,
     });
   });
@@ -120,6 +128,17 @@ describe('Environment configuration', () => {
       'LOG_LEVEL="INFO" must be one of trace, debug, info, warn, error, fatal, silent',
     );
   });
+
+  it.each(['upstream.example.com', 'ftp://upstream.example.com'])(
+    'should throw an error if PROXY_TARGET is %j',
+    async (value) => {
+      process.env.PROXY_TARGET = value;
+
+      await expect(loadEnv()).rejects.toThrow(
+        `PROXY_TARGET=${JSON.stringify(value)} must be an http or https URL`,
+      );
+    },
+  );
 
   it.each(['abc', '-1', '65536'])('should throw an error if PORT is %j', async (value) => {
     process.env.PORT = value;

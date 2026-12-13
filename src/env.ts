@@ -62,12 +62,36 @@ const parseEnumEnv = <T extends string>(
   return value;
 };
 
+/**
+ * Parses an environment variable as an http or https URL, falling back to a default when unset.
+ *
+ * @param {string} name - The environment variable name.
+ * @param {string} defaultValue - The value used when the variable is unset or empty.
+ * @returns {string} The URL as given, or `defaultValue` if unset, empty, or invalid.
+ */
+const parseHttpUrlEnv = (name: string, defaultValue: string): string => {
+  const raw = process.env[name];
+  if (raw === undefined || raw === '') {
+    return defaultValue;
+  }
+
+  const protocol = URL.canParse(raw) ? new URL(raw).protocol : undefined;
+  if (protocol !== 'http:' && protocol !== 'https:') {
+    errors.push(`${name}=${JSON.stringify(raw)} must be an http or https URL`);
+    return defaultValue;
+  }
+
+  return raw;
+};
+
 const logLevel = parseEnumEnv('LOG_LEVEL', LOG_LEVELS, 'info');
 const port = parseIntegerEnv('PORT', 8000, MAX_PORT);
 const keepAliveTimeout = parseIntegerEnv('KEEP_ALIVE_TIMEOUT', 5000, MAX_KEEP_ALIVE_TIMEOUT_MS);
 const headersTimeout = parseIntegerEnv('HEADERS_TIMEOUT', 10000);
 const requestTimeout = parseIntegerEnv('REQUEST_TIMEOUT', 30000);
 const maxDelay = parseIntegerEnv('MAX_DELAY', 10000, MAX_TIMER_MS);
+const proxyTarget = parseHttpUrlEnv('PROXY_TARGET', '');
+const proxyTimeout = parseIntegerEnv('PROXY_TIMEOUT', 30000, MAX_TIMER_MS);
 
 if (requestTimeout !== 0 && headersTimeout > requestTimeout) {
   errors.push(
@@ -91,5 +115,7 @@ export const environment = {
   nodeEnv: process.env['NODE_ENV'] || 'development',
   origin: process.env['ORIGIN'] || '*',
   port,
+  proxyTarget,
+  proxyTimeout,
   requestTimeout,
 };

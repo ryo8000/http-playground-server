@@ -2117,6 +2117,37 @@
           }
         }
       ]
+    },
+    {
+      "name": "Proxy - Not Enabled",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/proxy/uuid",
+          "host": ["{{baseUrl}}"],
+          "path": ["proxy", "uuid"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 403', function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              "",
+              "pm.test('Response is marked as a proxy error', function () {",
+              "    pm.response.to.have.header('X-Proxy-Error', 'true');",
+              "    pm.response.to.have.header('Access-Control-Allow-Origin', '*');",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.error.message).to.equal('Proxy is not enabled');",
+              "});"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
