@@ -77,6 +77,7 @@ docker run --rm -p 8000:8000 \
 | `ALL`  | `/keep-alive-cut`    | Responds normally with `Connection: keep-alive`, then resets the connection (TCP RST).                                                   |
 | `ALL`  | `/malformed-json`    | Returns malformed JSON response.                                                                                                         |
 | `ALL`  | `/mirror`            | Returns the request body as a response.                                                                                                  |
+| `ALL`  | `/proxy/{path}`      | Forwards the request to `PROXY_TARGET` + `{path}` (query minus `delay`); maps `Location` back under `/proxy`.                            |
 | `ALL`  | `/rate-limit`        | Allows `limit` requests per `window` seconds per `id`, then returns 429 with a `Retry-After` header.                                     |
 | `ALL`  | `/redirect`          | Returns a redirect response based on the `status` and `url` of the query parameters.                                                     |
 | `ALL`  | `/redirect-loop`     | Redirects to itself forever with a 302 response.                                                                                         |
@@ -129,6 +130,8 @@ docker run --rm -p 8000:8000 \
 | `MAX_DELAY`          | No       | `10000`       | Maximum allowed delay in milliseconds for the `delay` query parameter.                      |
 | `ENABLE_CRASH`       | No       | `false`       | Enables the /crash endpoint.                                                                |
 | `ENABLE_SHUTDOWN`    | No       | `false`       | Enables the /shutdown endpoint.                                                             |
+| `PROXY_TARGET`       | No       | (empty)       | Upstream base URL (`http` or `https`) for `/proxy`. Enables the /proxy endpoint when set.   |
+| `PROXY_TIMEOUT`      | No       | `30000`       | Upstream idle timeout in milliseconds for `/proxy` (`0` disables it).                       |
 
 ---
 
