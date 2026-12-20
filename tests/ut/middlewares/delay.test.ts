@@ -36,58 +36,43 @@ describe('delayMiddleware', () => {
     expect(duration).toBeLessThan(50);
   };
 
-  describe('with valid delay values', () => {
-    it('should delay the specified amount of time', async () => {
-      const delay = 100;
-      const duration = await executeMiddleware(delay.toString());
+  it('should delay the specified amount of time', async () => {
+    const delay = 100;
+    const duration = await executeMiddleware(delay.toString());
 
-      expect(duration).toBeGreaterThanOrEqual(delay - 10);
-      expect(mockNext).toHaveBeenCalledTimes(1);
-    });
-
-    it(
-      'should respect maximum delay limit',
-      async () => {
-        const excessiveDelay = environment.maxDelay + 100;
-        const duration = await executeMiddleware(excessiveDelay.toString());
-
-        expect(duration).toBeGreaterThanOrEqual(environment.maxDelay - 10);
-        expect(duration).toBeLessThan(environment.maxDelay + 50);
-        expect(mockNext).toHaveBeenCalledTimes(1);
-      },
-      environment.maxDelay + 500,
-    );
+    expect(duration).toBeGreaterThanOrEqual(delay - 10);
+    expect(mockNext).toHaveBeenCalledTimes(1);
   });
 
-  describe('with no delay specified', () => {
-    it('should call next() immediately', async () => {
-      const duration = await executeMiddleware();
+  it(
+    'should respect maximum delay limit',
+    async () => {
+      const excessiveDelay = environment.maxDelay + 100;
+      const duration = await executeMiddleware(excessiveDelay.toString());
+
+      expect(duration).toBeGreaterThanOrEqual(environment.maxDelay - 10);
+      expect(duration).toBeLessThan(environment.maxDelay + 50);
+      expect(mockNext).toHaveBeenCalledTimes(1);
+    },
+    environment.maxDelay + 500,
+  );
+
+  it.each([
+    { value: undefined, description: 'no delay specified' },
+    { value: 'invalid', description: 'non-numeric string' },
+    { value: '-100', description: 'negative number' },
+    { value: '0', description: 'zero' },
+    { value: '100.5', description: 'non-integer numeric string' },
+    { value: '1e2', description: 'scientific notation' },
+    { value: '', description: 'empty string' },
+    { value: ' ', description: 'whitespace only' },
+  ] as const)(
+    'should ignore $description ($value) and call next() immediately',
+    async ({ value }) => {
+      const duration = await executeMiddleware(value);
 
       expectNoDelay(duration);
       expect(mockNext).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  describe('with invalid delay values', () => {
-    const invalidDelayTestCases = [
-      { value: undefined, description: 'no delay specified' },
-      { value: 'invalid', description: 'non-numeric string' },
-      { value: '-100', description: 'negative number' },
-      { value: '0', description: 'zero' },
-      { value: '100.5', description: 'non-integer numeric string' },
-      { value: '1e2', description: 'scientific notation' },
-      { value: '', description: 'empty string' },
-      { value: ' ', description: 'whitespace only' },
-    ] as const;
-
-    it.each(invalidDelayTestCases)(
-      'should ignore $description ($value) and call next() immediately',
-      async ({ value }) => {
-        const duration = await executeMiddleware(value);
-
-        expectNoDelay(duration);
-        expect(mockNext).toHaveBeenCalledTimes(1);
-      },
-    );
-  });
+    },
+  );
 });
