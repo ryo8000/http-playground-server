@@ -36,67 +36,65 @@ describe('basicAuth', () => {
     });
   });
 
-  describe('credential matching', () => {
-    it('should return 200 when credentials match', () => {
-      const result = basicAuth('user', 'pass', makeAuthHeader('user', 'pass'));
-      expect(result).toEqual({
-        status: 200,
-        body: { authenticated: true, message: 'Authentication successful' },
-      });
+  it('should return 200 when credentials match', () => {
+    const result = basicAuth('user', 'pass', makeAuthHeader('user', 'pass'));
+    expect(result).toEqual({
+      status: 200,
+      body: { authenticated: true, message: 'Authentication successful' },
     });
+  });
 
-    it('should accept lowercase basic scheme', () => {
-      const encoded = Buffer.from('user:pass').toString('base64');
-      const result = basicAuth('user', 'pass', `basic ${encoded}`);
-      expect(result).toEqual({
-        status: 200,
-        body: { authenticated: true, message: 'Authentication successful' },
-      });
+  it('should accept lowercase basic scheme', () => {
+    const encoded = Buffer.from('user:pass').toString('base64');
+    const result = basicAuth('user', 'pass', `basic ${encoded}`);
+    expect(result).toEqual({
+      status: 200,
+      body: { authenticated: true, message: 'Authentication successful' },
     });
+  });
 
-    it('should return 401 when user does not match', () => {
-      const result = basicAuth('expected', 'pass', makeAuthHeader('other', 'pass'));
-      expect(result).toEqual({
-        status: 401,
-        headers: { 'WWW-Authenticate': 'Basic realm="Access to /basic-auth"' },
-        body: { authenticated: false, message: 'Authentication failed' },
-      });
+  it('should return 401 when user does not match', () => {
+    const result = basicAuth('expected', 'pass', makeAuthHeader('other', 'pass'));
+    expect(result).toEqual({
+      status: 401,
+      headers: { 'WWW-Authenticate': 'Basic realm="Access to /basic-auth"' },
+      body: { authenticated: false, message: 'Authentication failed' },
     });
+  });
 
-    it('should return 401 when password does not match', () => {
-      const result = basicAuth('user', 'expected', makeAuthHeader('user', 'other'));
-      expect(result).toEqual({
-        status: 401,
-        headers: { 'WWW-Authenticate': 'Basic realm="Access to /basic-auth"' },
-        body: { authenticated: false, message: 'Authentication failed' },
-      });
+  it('should return 401 when password does not match', () => {
+    const result = basicAuth('user', 'expected', makeAuthHeader('user', 'other'));
+    expect(result).toEqual({
+      status: 401,
+      headers: { 'WWW-Authenticate': 'Basic realm="Access to /basic-auth"' },
+      body: { authenticated: false, message: 'Authentication failed' },
     });
+  });
 
-    it('should be case-sensitive for credentials', () => {
-      const result = basicAuth('User', 'Pass', makeAuthHeader('user', 'pass'));
-      expect(result).toEqual({
-        status: 401,
-        headers: { 'WWW-Authenticate': 'Basic realm="Access to /basic-auth"' },
-        body: { authenticated: false, message: 'Authentication failed' },
-      });
+  it('should be case-sensitive for credentials', () => {
+    const result = basicAuth('User', 'Pass', makeAuthHeader('user', 'pass'));
+    expect(result).toEqual({
+      status: 401,
+      headers: { 'WWW-Authenticate': 'Basic realm="Access to /basic-auth"' },
+      body: { authenticated: false, message: 'Authentication failed' },
     });
+  });
 
-    it('should handle passwords containing colons', () => {
-      const password = 'pass:word:with:colons';
-      const result = basicAuth('user', password, makeAuthHeader('user', password));
-      expect(result).toEqual({
-        status: 200,
-        body: { authenticated: true, message: 'Authentication successful' },
-      });
+  it('should handle passwords containing colons', () => {
+    const password = 'pass:word:with:colons';
+    const result = basicAuth('user', password, makeAuthHeader('user', password));
+    expect(result).toEqual({
+      status: 200,
+      body: { authenticated: true, message: 'Authentication successful' },
     });
+  });
 
-    it('should handle unicode credentials', () => {
-      const credentials = '测试用户';
-      const result = basicAuth(credentials, credentials, makeAuthHeader(credentials, credentials));
-      expect(result).toEqual({
-        status: 200,
-        body: { authenticated: true, message: 'Authentication successful' },
-      });
+  it('should handle unicode credentials', () => {
+    const credentials = '测试用户';
+    const result = basicAuth(credentials, credentials, makeAuthHeader(credentials, credentials));
+    expect(result).toEqual({
+      status: 200,
+      body: { authenticated: true, message: 'Authentication successful' },
     });
   });
 });
